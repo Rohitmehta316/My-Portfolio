@@ -1,0 +1,203 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+:root {
+  --bg: 248 249 252;
+  --card: 255 255 255;
+  --fg: 15 18 38;
+  --muted: 92 98 124;
+  --line: 15 18 38;
+  --brand: 109 78 230;
+}
+.dark {
+  --bg: 5 6 15;
+  --card: 14 16 34;
+  --fg: 240 241 250;
+  --muted: 150 156 184;
+  --line: 255 255 255;
+  --brand: 167 139 250;
+}
+html {
+  font-size: 14.5px;
+  scroll-behavior: smooth;
+  scroll-padding-top: 76px;
+}
+body {
+  @apply bg-bg text-fg font-sans antialiased;
+  transition: background 0.3s;
+}
+.grid-bg {
+  background-image:
+    linear-gradient(rgb(var(--line) / 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--line) / 0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse at 50% 30%, #000 30%, transparent 75%);
+}
+.grad-text {
+  @apply bg-gradient-to-r from-violet-400 via-indigo-400 to-blue-400 bg-clip-text text-transparent;
+}
+.chip {
+  @apply rounded-md border border-line/10 bg-line/[0.03] px-2.5 py-1 font-mono text-xs text-muted;
+}
+.btn {
+  @apply inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-medium transition duration-300 disabled:cursor-not-allowed disabled:opacity-50;
+}
+.btn-primary {
+  @apply bg-gradient-to-r from-violet-500 to-blue-500 text-white shadow-lg shadow-violet-500/25 hover:-translate-y-0.5 hover:shadow-violet-500/40;
+}
+.btn-ghost {
+  @apply border border-line/15 bg-card/60 hover:-translate-y-0.5 hover:border-brand/60;
+}
+.eyebrow {
+  @apply font-mono text-xs uppercase tracking-[0.25em] text-muted;
+}
+.input {
+  @apply w-full rounded-xl border border-line/10 bg-line/[0.03] px-4 py-3 text-sm outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/20;
+}
+
+/* Mobile-first polish for small & standard phones */
+@media (max-width: 639px) {
+  /* Prevent accidental horizontal overflow */
+  html,
+  body,
+  #root {
+    overflow-x: hidden;
+    max-width: 100%;
+  }
+
+  /* Header & Brand alignment */
+  header nav,
+  nav {
+    gap: 0.45rem;
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+    align-items: center;
+  }
+
+  header img,
+  nav img {
+    width: 2.25rem;
+    height: 2.25rem;
+    flex-shrink: 0;
+  }
+
+  /* Brand container: Avatar + ("Rohit" + tiny "FULL STACK DEVELOPER" below it) */
+  header a:first-of-type,
+  nav a:first-of-type {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  header a:first-of-type > div,
+  nav a:first-of-type > div {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    line-height: 1.1;
+  }
+
+  /* "Rohit" text size */
+  header a:first-of-type > div > *:first-child,
+  nav a:first-of-type > div > *:first-child {
+    font-size: 0.95rem;
+    line-height: 1.15;
+  }
+
+  /* Small, single-line "FULL STACK DEVELOPER" right under Rohit */
+  header a:first-of-type > div > *:last-child:not(:first-child),
+  nav a:first-of-type > div > *:last-child:not(:first-child),
+  header a:first-of-type [class*="uppercase"],
+  nav a:first-of-type [class*="uppercase"] {
+    display: block !important;
+    font-size: 0.52rem !important; /* ~8.3px so it fits in one clean line */
+    letter-spacing: 0.04em !important;
+    line-height: 1.15 !important;
+    margin-top: 2px;
+    white-space: nowrap !important;
+    opacity: 0.8;
+  }
+
+  /* Hide theme toggle button on mobile screens */
+  header button[aria-label*="theme" i],
+  header button[aria-label*="dark" i],
+  header button[aria-label*="light" i],
+  header button[title*="theme" i],
+  header button[class*="theme" i],
+  nav button[aria-label*="theme" i],
+  nav button[aria-label*="dark" i],
+  nav button[aria-label*="light" i],
+  nav button[title*="theme" i],
+  nav button[class*="theme" i] {
+    display: none !important;
+  }
+
+  /* Compact header CTA ("Let's talk") so icons/buttons don't wrap */
+  header a,
+  header button,
+  nav a,
+  nav button {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  /* Hero section spacing & typography */
+  section:first-of-type {
+    padding-top: 1.25rem;
+    padding-bottom: 1.75rem;
+  }
+
+  section:first-of-type h1 {
+    font-size: clamp(2rem, 9vw, 2.5rem);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+  }
+
+  section:first-of-type h2,
+  section:first-of-type p.typing-text,
+  section:first-of-type [class*="typing"] {
+    font-size: 1.05rem;
+    line-height: 1.35;
+  }
+
+  /* Tech stack pills compact & evenly spaced */
+  section:first-of-type [class*="flex-wrap"] {
+    gap: 0.45rem;
+  }
+
+  section:first-of-type [class*="flex-wrap"] > span,
+  section:first-of-type [class*="flex-wrap"] > a,
+  section:first-of-type [class*="flex-wrap"] > button {
+    font-size: 0.75rem;
+    padding: 0.35rem 0.65rem;
+    line-height: 1.2;
+  }
+
+  /* Prevent button text/arrow wrapping */
+  section:first-of-type a,
+  section:first-of-type button {
+    white-space: nowrap;
+  }
+}
+
+/* Extra-small screens (<= 360px like 341px DevTools mobile view) */
+@media (max-width: 360px) {
+  header a:first-of-type > div > *:last-child:not(:first-child),
+  nav a:first-of-type > div > *:last-child:not(:first-child),
+  header a:first-of-type [class*="uppercase"],
+  nav a:first-of-type [class*="uppercase"] {
+    font-size: 0.48rem !important;
+    letter-spacing: 0.02em !important;
+  }
+
+  header a[href*="contact"],
+  header button:not([aria-label*="menu"]) {
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+    font-size: 0.72rem;
+  }
+
+  section:first-of-type h1 {
+    font-size: 1.85rem;
+  }
+}

@@ -1,0 +1,60 @@
+export const skills = [
+  {
+    title: "Frontend",
+    sub: "Interfaces & experiences",
+    items: [
+      "HTML5",
+      "CSS3",
+      "JavaScript",
+      "React.js",
+      "Redux",
+      "Tailwind CSS",
+      "Bootstrap",
+    ],
+    accent: "from-violet-500 to-indigo-500",
+  },
+  {
+    title: "Backend",
+    sub: "Services & APIs",
+    items: ["Node.js", "Express.js", "REST APIs", "JWT Authentication"],
+    accent: "from-blue-500 to-cyan-500",
+  },
+  {
+    title: "Database",
+    sub: "Data & persistence",
+    items: ["MongoDB", "Mongoose", "SQL", "MySQL"],
+    accent: "from-emerald-500 to-teal-500",
+  },
+  {
+    title: "Programming",
+    sub: "Problem solving",
+    items: [
+      "Java",
+      "JavaScript (ES6+)",
+      "Data Structures",
+      "Algorithms",
+      "OOP",
+    ],
+    accent: "from-orange-400 to-rose-500",
+  },
+  {
+    title: "AI & Core CS",
+    sub: "Fundamentals",
+    items: ["Google Gemini", "LLMs", "Computer Network"],
+    accent: "from-pink-500 to-purple-500",
+  },
+  {
+    title: "Tools & Deployment",
+    sub: "Everyday toolkit",
+    items: [
+      "Git",
+      "GitHub",
+      "VS Code",
+      "Postman",
+      "Docker",
+      "Vercel",
+      "Render",
+    ],
+    accent: "from-cyan-500 to-blue-500",
+  },
+];
